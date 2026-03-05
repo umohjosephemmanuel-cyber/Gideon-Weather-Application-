@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gideon Weather</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-scene">
+    <div class="grass-layer">
+      <div class="grass-blades">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="sky-layer"></div>
+    <div class="clouds-layer">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+    </div>
+    <div class="lightning-layer">
+      <div class="bolt b1"></div>
+      <div class="bolt b2"></div>
+    </div>
+    <div class="rain-layer" id="rainLayer"></div>
+    <div class="snow-layer" id="snowLayer"></div>
+  </div>
+
+  <!-- Main App -->
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header glass-card">
+      <div class="brand">
+        <i class="fas fa-wind brand-icon"></i>
+        <span class="brand-name">Gideon<span class="accent"> Weather</span></span>
+      </div>
+
+      <!-- Search -->
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search country or city..." autocomplete="off"/>
+          <button class="search-btn" id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="suggestions-dropdown" id="suggestions"></div>
+      </div>
+
+      <div class="header-time" id="headerTime"></div>
+    </header>
+
+    <!-- Hero Card -->
+    <section class="hero-section">
+      <div class="hero-glass glass-card" id="heroCard">
+        <div class="hero-bg-img" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-left">
+            <div class="location-label">
+              <i class="fas fa-map-marker-alt"></i>
+              <span id="heroCity">Lagos</span>
+              <span class="comma">,</span>
+              <span id="heroCountry">Nigeria</span>
+            </div>
+            <div class="hero-temp">
+              <span id="heroTempVal">--</span>
+              <span class="degree-unit" id="heroUnit">°C</span>
+            </div>
+            <div class="hero-desc" id="heroDesc">Loading weather...</div>
+            <div class="hero-season" id="heroSeason"><i class="fas fa-leaf"></i> <span></span></div>
+          </div>
+          <div class="hero-right">
+            <div class="hero-icon-wrap" id="heroIconWrap">
+              <i class="fas fa-cloud-sun hero-weather-icon" id="heroIcon"></i>
+            </div>
+            <div class="hero-details">
+              <div class="detail-pill"><i class="fas fa-tint"></i><span id="heroHumidity">--</span><label>Humidity</label></div>
+              <div class="detail-pill"><i class="fas fa-wind"></i><span id="heroWind">--</span><label>Wind km/h</label></div>
+              <div class="detail-pill"><i class="fas fa-thermometer-half"></i><span id="heroFeels">--</span><label>Feels Like</label></div>
+              <div class="detail-pill"><i class="fas fa-eye"></i><span id="heroVis">--</span><label>Visibility</label></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-date" id="heroDate"></div>
+      </div>
+    </section>
+
+    <!-- Toggle Unit -->
+    <div class="unit-toggle-row">
+      <button class="unit-btn active" id="btnC" onclick="setUnit('C')">°C Celsius</button>
+      <button class="unit-btn" id="btnF" onclick="setUnit('F')">°F Fahrenheit</button>
+    </div>
+
+    <!-- Forecast Strip -->
+    <section class="forecast-section">
+      <h2 class="section-title"><i class="fas fa-calendar-week"></i> 7-Day Forecast</h2>
+      <div class="forecast-strip" id="forecastStrip"></div>
+    </section>
+
+    <!-- World Countries Showcase -->
+    <section class="countries-section">
+      <h2 class="section-title"><i class="fas fa-globe-africa"></i> World Weather</h2>
+      <div class="countries-grid" id="countriesGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer glass-card">
+      <span>Gideon Weather &copy; 2026 &mdash; Powered by Open-Meteo &amp; Unsplash</span>
+    </footer>
+
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loader-wrap">
+      <div class="loader-ring"></div>
+      <p>Fetching Weather...</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
